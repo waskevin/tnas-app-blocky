@@ -1,6 +1,6 @@
 # blocky for TerraMaster TOS
 
-TOS 应用仓库说明：blocky 的容器化部署与应用中心打包准备。
+TOS 应用仓库说明：Blocky 本地 DNS 代理、缓存和广告拦截服务的容器化部署与应用中心打包准备。
 
 ## 应用简介
 
@@ -9,6 +9,7 @@ blocky 是一个可在自有 NAS 上运行的容器应用。
 - 上游项目：https://0xerr0r.github.io/blocky/latest/
 - Docker 镜像：spx01/blocky:development
 - 项目仓库：https://github.com/waskevin/tnas-app-blocky
+- 官方安装文档：https://0xerr0r.github.io/blocky/latest/installation/
 
 ## 双架构支持
 
@@ -25,7 +26,7 @@ blocky 是一个可在自有 NAS 上运行的容器应用。
 docker run -d --name blocky --restart unless-stopped -e TZ=Asia/Shanghai spx01/blocky:development
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+HTTP 统计入口为宿主 `10019` → 容器 `4000`；配置文件只读挂载到 `/app/config.yml`，缓存持久化到 `./cache`。本包不占用宿主 53 端口，避免与 NAS DNS 服务冲突。
 
 ## 配置与数据
 
