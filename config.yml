@@ -1,0 +1,15 @@
+upstreams:
+  groups:
+    default:
+      - https://dns.google/dns-query
+      - https://cloudflare-dns.com/dns-query
+ports:
+  dns: 53
+  http: 4000
+blocking:
+  denylists:
+    ads:
+      - https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
+  clientGroupsBlock:
+    default:
+      - ads
