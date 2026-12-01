@@ -1,0 +1,11 @@
+{
+  "app_id": "blocky-tnas",
+  "version": "1.0.1",
+  "architectures": ["x86_64", "aarch64"],
+  "packages": [
+    {"file": "blocky-tnas_1.0.1.tar.gz", "sha256": "25d97c0b5ce0134f2b2c51a2984c405886e7a14d1d2b748a5b4b690ca169e06c"},
+    {"file": "blocky-tnas-arm64_1.0.1.tar.gz", "sha256": "3affd61cd3eadf5762b533690e15a5bdab0802bc25fd5b84a8bcec28a23f33c9"}
+  ],
+  "package_assets": "prepared locally; binary release upload pending",
+  "terramaster_submission": "not performed"
+}
