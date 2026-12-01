@@ -4,3 +4,9 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+      BLOCKY_CONFIG_FILE: /app/config.yml
+    ports:
+      - "10019:4000"
+    volumes:
+      - ./config.yml:/app/config.yml:ro
+      - ./cache:/app/cache
